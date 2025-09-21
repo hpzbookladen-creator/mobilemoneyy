@@ -31,7 +31,6 @@ class MobileMoneyApp extends StatelessWidget {
   }
 }
 
-/* ================= Secure Login Page ================= */
 class SecureLoginPage extends StatefulWidget {
   @override
   _SecureLoginPageState createState() => _SecureLoginPageState();
@@ -43,7 +42,7 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
   int _failedAttempts = 0;
   bool _showNoInternetBanner = false;
 
-  // كلمة مرور صحيحة مشفّرة (الرمز الصحيح هو "1234")
+
   final String _correctHashedPass = sha256.convert(utf8.encode("1234")).toString();
 
   // Hash password with SHA256
@@ -53,7 +52,7 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
     return digest.toString();
   }
 
-  // Mock "login" function
+
   Future<String?> _performLoginOnServer(String hashedPass) async {
     await Future.delayed(Duration(milliseconds: 700));
     if (hashedPass.isNotEmpty) {
@@ -86,7 +85,7 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
         if (_failedAttempts >= 5) {
           _showSnack("تم حظر المحاولات مؤقتًا");
         } else {
-          _showSnack("❌ الرمز غير صحيح");
+          _showSnack(" الرمز غير صحيح");
         }
       }
     } catch (e) {
@@ -210,7 +209,7 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
   }
 }
 
-/* ================= Secure Home Page (رصيد وهمي) ================= */
+
 class SecureHomePage extends StatefulWidget {
   @override
   _SecureHomePageState createState() => _SecureHomePageState();

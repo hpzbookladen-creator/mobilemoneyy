@@ -37,7 +37,7 @@ dependencies:
   crypto: any
   flutter_secure_storage: any
   local_auth: any
-  http: any
+
   screen_protector: any
 
 

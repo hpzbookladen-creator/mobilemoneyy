@@ -179,4 +179,27 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: _loading ? null : _login,
-                         
+                          child: _loading
+                              ? SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                              : Text('دخول'),
+                          style: ElevatedButton.styleFrom(minimumSize: Size(0, 48)),
+                        ),
+                    ),
+                        SizedBox(height: 12),
+                        IconButton(
+                          icon: Icon(Icons.fingerprint, size: 40, color: Colors.grey[700]),
+                          onPressed: _authenticateBiometric,
+                        ),
+                        SizedBox(height: 20),
+                        Text('النسخة 1.0', style: TextStyle(color: Colors.grey)),
+                      ],
+                  ),
+                ),
+            ),
+        ),
+              ],
+          ),
+        ),
+    );
+  }
+}

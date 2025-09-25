@@ -43,3 +43,9 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
 
 
   final String _correctHashedPass = sha256.convert(utf8.encode("1234")).toString();
+// Hash password with SHA256
+  String _hashPassword(String password) {
+    final bytes = utf8.encode(password);
+    final digest = sha256.convert(bytes);
+    return digest.toString();
+  }

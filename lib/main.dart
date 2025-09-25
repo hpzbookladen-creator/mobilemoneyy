@@ -301,3 +301,10 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
       ],
     );
   }
+
+  final List<Widget> _pages = [
+    SizedBox.shrink(),
+    Center(child: Text('خدمات')),
+    Center(child: Text('عمليات')),
+    Center(child: Text('حسابي')),
+  ];

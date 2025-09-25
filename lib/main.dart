@@ -280,3 +280,24 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
       _logout();
       return;
     }
+
+    await Future.delayed(Duration(milliseconds: 800));
+
+    setState(() {
+      _balance = '150,000 YR';
+      _loadingBalance = false;
+    });
+  }
+
+  void _onUserInteraction() => _startSessionTimeout();
+
+  Widget _quickAction(IconData icon, String label) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CircleAvatar(radius: 26, backgroundColor: Colors.blue.shade50, child: Icon(icon, color: Colors.blue)),
+        SizedBox(height: 6),
+        Text(label, style: TextStyle(fontSize: 12), textAlign: TextAlign.center),
+      ],
+    );
+  }

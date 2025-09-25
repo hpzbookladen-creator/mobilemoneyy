@@ -29,3 +29,17 @@ class MobileMoneyApp extends StatelessWidget {
     );
   }
 }
+
+class SecureLoginPage extends StatefulWidget {
+  @override
+  _SecureLoginPageState createState() => _SecureLoginPageState();
+}
+
+class _SecureLoginPageState extends State<SecureLoginPage> {
+  final TextEditingController _passController = TextEditingController();
+  bool _loading = false;
+  int _failedAttempts = 0;
+  bool _showNoInternetBanner = false;
+
+
+  final String _correctHashedPass = sha256.convert(utf8.encode("1234")).toString();

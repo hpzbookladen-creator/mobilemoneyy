@@ -203,3 +203,16 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
     );
   }
 }
+
+class SecureHomePage extends StatefulWidget {
+  @override
+  _SecureHomePageState createState() => _SecureHomePageState();
+}
+
+class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObserver {
+  bool _hideBalance = true;
+  String _balance = '######';
+  Timer? _sessionTimer;
+  int _timeoutMinutes = 5;
+  bool _loadingBalance = false;
+  int _selectedIndex = 0;

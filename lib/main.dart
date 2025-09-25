@@ -121,3 +121,22 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
+
+  @override
+  void dispose() {
+    _passController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        body: SafeArea(
+          child: Column(
+              children: [
+              if (_showNoInternetBanner)
+          Container(
+          width: double.infinity,
+          color: Colors.red.shade400,
+          padding: EdgeInsets.all(8),
+               

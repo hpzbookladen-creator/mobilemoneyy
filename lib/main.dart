@@ -49,3 +49,10 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
     final digest = sha256.convert(bytes);
     return digest.toString();
   }
+  Future<String?> _performLoginOnServer(String hashedPass) async {
+    await Future.delayed(Duration(milliseconds: 700));
+    if (hashedPass.isNotEmpty) {
+      return base64UrlEncode(utf8.encode('token:$hashedPass:${DateTime.now().millisecondsSinceEpoch}'));
+    }
+    return null;
+  }

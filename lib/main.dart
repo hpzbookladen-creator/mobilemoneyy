@@ -232,3 +232,27 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
     _sessionTimer?.cancel();
     super.dispose();
   }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _startSessionTimeout();
+      _loadBalance();
+    }
+  }
+
+  Future<void> _secureScreen() async {
+    try {
+      await ScreenProtector.preventScreenshotOn();
+      await ScreenProtector.protectDataLeakageOn();
+    } catch (e) {
+      debugPrint('Screen protector error: $e');
+    }
+  }
+
+  void _startSessionTimeout() {
+    _sessionTimer?.cancel();
+    _sessionTimer = Timer(Duration(minutes: _timeoutMinutes), () {
+      _showSessionExpiredAndLogout();
+    });
+  }

@@ -353,3 +353,20 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
               Text('الرصيد المتاح', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                Row(
+                  children: [
+                    _loadingBalance
+                        ? SizedBox(width: 90, child: LinearProgressIndicator())
+                        : Text(_hideBalance ? '######' : _balance, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                    IconButton(
+                      icon: Icon(_hideBalance ? Icons.visibility_off : Icons.visibility),
+                      onPressed: () {
+                        setState(() => _hideBalance = !_hideBalance);
+                        _startSessionTimeout();
+                      },
+                    ),
+                  ],
+                ),
+              ],
+          ),
+        ),

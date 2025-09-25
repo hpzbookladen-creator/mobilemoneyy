@@ -370,3 +370,12 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
               ],
           ),
         ),
+      SizedBox(height: 18),
+      Align(alignment: Alignment.centerRight, child: Text('خدمات سريعة', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+      SizedBox(height: 12),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+        _quickAction(Icons.credit_card, 'البطاقات'),
+        _quickAction(Icons.shopping_cart, 'مشتريات'),
+        _quickAction(Icons.account_balance_wallet, 'تحويل'),
+        _quickAction(Icons.atm, 'سحب نقدي'),
+      ]),

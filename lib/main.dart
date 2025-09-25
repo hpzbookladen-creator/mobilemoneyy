@@ -158,3 +158,25 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
                   SizedBox(height: 16),
                   Text('مرحباً بك', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                   SizedBox(height: 20),
+                    TextField(
+                      controller: _passController,
+                      obscureText: true,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      decoration: InputDecoration(
+                        labelText: 'رمز الدخول',
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                        prefixIcon: Icon(Icons.lock),
+                      ),
+                      enableInteractiveSelection: false,
+                      toolbarOptions: const ToolbarOptions(copy: false, cut: false, paste: false, selectAll: false),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                      ],
+                    ),
+                    SizedBox(height: 20),
+                    SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: _loading ? null : _login,
+                         

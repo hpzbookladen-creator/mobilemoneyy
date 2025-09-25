@@ -379,3 +379,25 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
         _quickAction(Icons.account_balance_wallet, 'تحويل'),
         _quickAction(Icons.atm, 'سحب نقدي'),
       ]),
+                SizedBox(height: 18),
+                GridView.count(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  crossAxisCount: 3,
+                  childAspectRatio: 0.95,
+                  children: [
+                    _gridAction(Icons.send, 'إرسال واستلام'),
+                    _gridAction(Icons.account_balance, 'مدفوعات حكومية'),
+                    _gridAction(Icons.receipt, 'دفع فواتير'),
+                    _gridAction(Icons.money, 'سحب وإيداع'),
+                    _gridAction(Icons.language, 'الحوالات النقدية'),
+                    _gridAction(Icons.credit_card, 'البطاقات الافتراضية'),
+                    _gridAction(Icons.school, 'مدفوعات التعليم'),
+                    _gridAction(Icons.favorite, 'فريضة الزكاة'),
+                  ],
+                ),
+              ],
+          ),
+        ),
+    );
+  }

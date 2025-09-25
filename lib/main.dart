@@ -83,3 +83,22 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
           _showSnack(" الرمز غير صحيح");
         }
       }
+    } catch (e) {
+      _showSnack("خطأ في الاتصال أو المعالجة");
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _authenticateBiometric() async {
+    try {
+      final canCheck = await localAuth.canCheckBiometrics;
+      if (!canCheck) {
+        _showSnack("الجهاز لا يدعم المصادقة البيومترية");
+        return;
+      }
+
+      final didAuthenticate = await localAuth.authenticate(
+        localizedReason: 'استخدم بصمة/الوجه لتسجيل الدخول',
+        options: AuthenticationOptions(biometricOnly: true),
+      );

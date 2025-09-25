@@ -139,4 +139,22 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
           width: double.infinity,
           color: Colors.red.shade400,
           padding: EdgeInsets.all(8),
-               
+
+          child: Text(
+            "الرجاء التحقق من الاتصال بالإنترنت!",
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+        Expanded(
+            child: Center(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                      SizedBox(height: 10),
+                  Image.asset('assets/logo.png', height: 100, fit: BoxFit.contain),
+                  SizedBox(height: 16),
+                  Text('مرحباً بك', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  SizedBox(height: 20),

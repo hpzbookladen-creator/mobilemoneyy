@@ -321,3 +321,20 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
               IconButton(icon: Icon(Icons.logout), onPressed: _logout),
             ],
           ),
+          body: _selectedIndex == 0 ? _buildHomeBody() : _pages[_selectedIndex],
+          bottomNavigationBar: BottomNavigationBar(
+            currentIndex: _selectedIndex,
+            onTap: (i) {
+              setState(() => _selectedIndex = i);
+              _startSessionTimeout();
+            },
+            items: [
+              BottomNavigationBarItem(icon: Icon(Icons.home), label: 'الرئيسية'),
+              BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'خدمات'),
+              BottomNavigationBarItem(icon: Icon(Icons.history), label: 'عمليات'),
+              BottomNavigationBarItem(icon: Icon(Icons.person), label: 'حسابي'),
+            ],
+          ),
+        ),
+    );
+  }

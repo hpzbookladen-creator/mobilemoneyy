@@ -256,3 +256,27 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
       _showSessionExpiredAndLogout();
     });
   }
+  Future<void> _showSessionExpiredAndLogout() async {
+    _showSnack('انتهت الجلسة لأسباب أمان. سيتم تسجيل الخروج.');
+    await Future.delayed(Duration(seconds: 1));
+    _logout();
+  }
+
+  void _showSnack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<void> _logout() async {
+    await secureStorage.delete(key: 'auth_token');
+    if (mounted) Navigator.pushReplacementNamed(context, '/login');
+  }
+
+  Future<void> _loadBalance() async {
+    setState(() => _loadingBalance = true);
+
+    final token = await secureStorage.read(key: 'auth_token');
+    if (token == null) {
+      _logout();
+      return;
+    }

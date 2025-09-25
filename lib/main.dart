@@ -338,3 +338,18 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
         ),
     );
   }
+  Widget _buildHomeBody() {
+    return RefreshIndicator(
+        onRefresh: _loadBalance,
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.all(16),
+          child: Column(
+              children: [
+          Container(
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12)),
+          child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+              Text('الرصيد المتاح', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),

@@ -216,3 +216,19 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
   int _timeoutMinutes = 5;
   bool _loadingBalance = false;
   int _selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _secureScreen();
+    _startSessionTimeout();
+    _loadBalance();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _sessionTimer?.cancel();
+    super.dispose();
+  }

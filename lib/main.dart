@@ -308,3 +308,16 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
     Center(child: Text('عمليات')),
     Center(child: Text('حسابي')),
   ];
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+        onTap: _onUserInteraction,
+        behavior: HitTestBehavior.translucent,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text('Mobile Money'),
+            actions: [
+              IconButton(icon: Icon(Icons.refresh), onPressed: _loadBalance),
+              IconButton(icon: Icon(Icons.logout), onPressed: _logout),
+            ],
+          ),

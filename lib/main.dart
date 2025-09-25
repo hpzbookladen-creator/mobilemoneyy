@@ -64,3 +64,22 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
       _showSnack("ادخل رمز الدخول");
       return;
     }
+    setState(() => _loading = true);
+
+    final hashed = _hashPassword(entered);
+
+    try {
+      if (hashed == _correctHashedPass) {
+        final token = await _performLoginOnServer(hashed);
+        if (token != null) {
+          await secureStorage.write(key: 'auth_token', value: token);
+          Navigator.pushReplacementNamed(context, '/home');
+        }
+      } else {
+        _failedAttempts++;
+        if (_failedAttempts >= 5) {
+          _showSnack("تم حظر المحاولات مؤقتًا");
+        } else {
+          _showSnack(" الرمز غير صحيح");
+        }
+      }

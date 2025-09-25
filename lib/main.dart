@@ -401,3 +401,18 @@ class _SecureHomePageState extends State<SecureHomePage> with WidgetsBindingObse
         ),
     );
   }
+
+  Widget _gridAction(IconData icon, String label) {
+    return InkWell(
+      onTap: () {
+        _startSessionTimeout();
+        _showSnack('فتح: $label');
+      },
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        CircleAvatar(radius: 26, backgroundColor: Colors.grey[50], child: Icon(icon, color: Colors.blue)),
+        SizedBox(height: 6),
+        Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 12)),
+      ]),
+    );
+  }
+}

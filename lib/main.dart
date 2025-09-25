@@ -102,3 +102,22 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
         localizedReason: 'استخدم بصمة/الوجه لتسجيل الدخول',
         options: AuthenticationOptions(biometricOnly: true),
       );
+      if (didAuthenticate) {
+        final token = await secureStorage.read(key: 'auth_token');
+        if (token != null) {
+          Navigator.pushReplacementNamed(context, '/home');
+        } else {
+          _showSnack("يجب تسجيل الدخول بالرمز أولاً قبل تفعيل البصمة");
+        }
+      }
+    } on PlatformException catch (e) {
+      _showSnack("خطأ في المصادقة البيومترية: ${e.message}");
+    } catch (e) {
+      _showSnack("حدث خطأ في المصادقة");
+    }
+  }
+
+  void _showSnack(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }

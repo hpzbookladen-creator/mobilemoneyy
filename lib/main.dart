@@ -56,3 +56,11 @@ class _SecureLoginPageState extends State<SecureLoginPage> {
     }
     return null;
   }
+
+  Future<void> _login() async {
+    if (_loading) return;
+    final entered = _passController.text.trim();
+    if (entered.isEmpty) {
+      _showSnack("ادخل رمز الدخول");
+      return;
+    }
